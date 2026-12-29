@@ -1,1 +1,25 @@
-{"background_color": "#f4f7f7", "description": "Smart on-device analysis to estimate whether someone may have blocked you", "display": "standalone", "icons": [{"purpose": "any maskable", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "en", "name": "Founder", "scope": ".", "short_name": "Founder", "start_url": ".", "theme_color": "#0f766e"}
+{
+  "background_color": "#f4f7f7",
+  "description": "Smart on-device analysis to estimate whether someone may have blocked you",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any maskable",
+      "sizes": "512x512",
+      "src": "icon.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en",
+  "name": "Founder",
+  "scope": ".",
+  "short_name": "Founder",
+  "start_url": ".",
+  "theme_color": "#0f766e"
+}
