@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,100 +8,236 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:light dark;--bg:#f4f7f7;--card:#fff;--text:#122;--muted:#5b6b6b;--accent:#0f766e;--warn:#fff7e6;--border:#d7e3e1}
+:root{color-scheme:light dark;--bg:#f4f7f7;--card:#fff;--text:#122;--muted:#5b6b6b;--accent:#0f766e;--warn:#fff7e6;--border:#d7e3e1;--bad:#b42318;--good:#067647}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1515;--card:#162222;--text:#eef7f6;--muted:#a9bcba;--border:#29403d;--warn:#2b2414}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-main{max-width:720px;margin:auto;padding:16px 14px 40px}h1{font-size:1.7rem;margin:.4rem 0}.sub{color:var(--muted)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}h1{font-size:1.8rem;margin:.4rem 0}.sub{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
 .warn{background:var(--warn)}label{display:block;font-weight:650;margin:.7rem 0 .35rem}
-input[type=tel]{width:100%;font-size:1.1rem;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)}
+input,select,textarea{width:100%;font-size:1rem;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)}
 .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}.check:last-child{border:0}
 .check input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}.check span{flex:1}
 button,.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
 .primary{background:var(--accent);color:#fff;width:100%}.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border);flex:1}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
 #result{display:none}.meter{height:16px;background:var(--border);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
-.big{font-size:2rem;font-weight:800}.small{font-size:.92rem;color:var(--muted)}ul{padding-left:1.2rem}
+.big{font-size:2.2rem;font-weight:850}.small{font-size:.92rem;color:var(--muted)}ul{padding-left:1.2rem}
+.badge{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:99px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{border:1px solid var(--border);border-radius:12px;padding:10px}
+.stat b{font-size:1.25rem;display:block}pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px}
 </style>
 </head>
 <body>
 <main>
 <h1>Block Checker</h1>
-<p class="sub">யாராவது உங்களை block செய்திருக்கிறார்களா என்பதை அறிகுறிகளை வைத்து மதிப்பிட உதவும் கருவி.</p>
+<p class="sub">Smart on-device AI-style analysis of call, SMS, WhatsApp, cross-check, and timeline signs.</p>
 
 <section class="card warn">
-<strong>முக்கியமான உண்மை:</strong>
-<p>எந்த app-ஆலும், website-ஆலும் மற்றவரின் phone-இல் உள்ள block list-ஐ நேரடியாகப் பார்க்க முடியாது. இங்கு கிடைக்கும் முடிவு அறிகுறிகளை வைத்து செய்யும் <b>மதிப்பீடு மட்டுமே</b>; உறுதியான பதில் அல்ல.</p>
+<strong>Important truth:</strong>
+<p>No app or website can directly read the block list on another person's phone. This analysis runs only on your device, sends no data anywhere, and gives an <b>estimate from signs</b> — not a certain answer.</p>
 </section>
 
 <section class="card">
-<label for="phone">தொலைபேசி எண்</label>
-<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="எ.கா. +91 98765 43210">
-<p class="small">இந்த எண் உங்கள் phone-இல் மட்டும் சேமிக்கப்படும். எங்கும் அனுப்பப்படாது.</p>
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210">
+<p class="small">Stored only on your phone. Never sent anywhere.</p>
 <div class="row">
-<a id="callBtn" class="btn secondary" href="#">ஒரு முறை call செய்ய</a>
-<a id="waBtn" class="btn secondary" href="#" target="_blank" rel="noopener">WhatsApp திறக்க</a>
+<a id="callBtn" class="btn secondary" href="#">Make one call</a>
+<a id="waBtn" class="btn secondary" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
 </div>
-<p class="small">நீங்கள் விரும்பினால் மட்டும் ஒரு சாதாரண test call செய்யலாம். தொடர்ந்து call/message செய்யாதீர்கள்.</p>
+<p class="small">Only if you wish, make one normal test call. Do not call or message repeatedly.</p>
 </section>
 
 <section class="card">
-<h2>Phone call அறிகுறிகள்</h2>
-<label class="check"><input type="checkbox" data-weight="22"><span>ஒரு ring அடித்து உடனே busy / voicemail-க்குப் போகிறது</span></label>
-<label class="check"><input type="checkbox" data-weight="16"><span>எப்போதும் unreachable / switched off என்றே வருகிறது</span></label>
-<label class="check"><input type="checkbox" data-weight="14"><span>SMS அனுப்பினால் delivery ஆவதில்லை</span></label>
-<label class="check"><input type="checkbox" data-weight="10"><span>வேறு எண்ணிலிருந்து call போகிறது, என் எண்ணிலிருந்து போவதில்லை</span></label>
+<h2>1. Phone call pattern</h2>
+<label class="check"><input type="checkbox" data-group="call" data-weight="22" data-label="One ring, then busy or voicemail"><span>It rings once, then immediately goes to busy / voicemail</span></label>
+<label class="check"><input type="checkbox" data-group="call" data-weight="16" data-label="Always unreachable or switched off"><span>It always says unreachable / switched off</span></label>
+<label class="check"><input type="checkbox" data-group="call" data-weight="14" data-label="SMS not delivered"><span>SMS messages are not delivered</span></label>
+<label class="check"><input type="checkbox" data-group="call" data-weight="-24" data-label="Calls ring normally"><span>Calls ring normally for a long time</span></label>
+<label class="check"><input type="checkbox" data-group="call" data-weight="-30" data-label="They answered or called back recently"><span>They answered or called back recently</span></label>
 </section>
 
 <section class="card">
-<h2>WhatsApp அறிகுறிகள்</h2>
-<label class="check"><input type="checkbox" data-weight="14"><span>Profile photo தெரிவதில்லை (முன்பு தெரிந்தது)</span></label>
-<label class="check"><input type="checkbox" data-weight="20"><span>Message அனுப்பினால் ஒரே ஒரு tick மட்டும் வருகிறது</span></label>
-<label class="check"><input type="checkbox" data-weight="10"><span>Last seen / online / about தெரிவதில்லை</span></label>
-<label class="check"><input type="checkbox" data-weight="18"><span>அவரை group-இல் add செய்ய முடியவில்லை</span></label>
+<h2>2. WhatsApp pattern</h2>
+<label class="check"><input type="checkbox" data-group="whatsapp" data-weight="14" data-label="Profile photo disappeared"><span>Profile photo is not visible (it was visible before)</span></label>
+<label class="check"><input type="checkbox" data-group="whatsapp" data-weight="20" data-label="Only one tick"><span>Messages show only one tick</span></label>
+<label class="check"><input type="checkbox" data-group="whatsapp" data-weight="10" data-label="Last seen, online, or about hidden"><span>Last seen / online / about is not visible</span></label>
+<label class="check"><input type="checkbox" data-group="whatsapp" data-weight="18" data-label="Cannot add to a group"><span>You cannot add them to a group</span></label>
+<label class="check"><input type="checkbox" data-group="whatsapp" data-weight="-24" data-label="Double tick or blue tick seen"><span>Messages show double tick or blue tick</span></label>
+<label class="check"><input type="checkbox" data-group="whatsapp" data-weight="-18" data-label="Profile photo and status visible"><span>Profile photo, about, or status is still visible</span></label>
 </section>
 
-<button class="primary" id="calc">மதிப்பீட்டைக் கணக்கிடு</button>
-<button class="secondary" id="install" style="width:100%;margin-top:10px;display:none">App-ஐ நிறுவு</button>
+<section class="card">
+<h2>3. Cross-check with another number</h2>
+<label for="crossCall">From another number, what happens?</label>
+<select id="crossCall">
+<option value="unknown">Not checked</option>
+<option value="rings">Call rings normally / they answer</option>
+<option value="same">Same problem as my number</option>
+<option value="off">Phone is off / unreachable for everyone</option>
+</select>
+<label for="crossWa">From another WhatsApp account, what is visible?</label>
+<select id="crossWa">
+<option value="unknown">Not checked</option>
+<option value="visible">Profile photo / last seen is visible</option>
+<option value="same">Same hidden signs as my account</option>
+<option value="none">They do not use WhatsApp</option>
+</select>
+</section>
+
+<section class="card">
+<h2>4. Timeline</h2>
+<div class="row">
+<div><label for="startDate">When did the signs start?</label><input id="startDate" type="date"></div>
+<div><label for="days">How many days has this continued?</label><input id="days" type="number" min="0" max="3650" inputmode="numeric" placeholder="e.g. 3"></div>
+</div>
+<label for="changeType">How did it change?</label>
+<select id="changeType">
+<option value="unknown">Not sure</option>
+<option value="sudden">Suddenly, after normal contact</option>
+<option value="gradual">Slowly over time</option>
+<option value="always">It was always like this</option>
+</select>
+<label for="consistency">Are the signs consistent?</label>
+<select id="consistency">
+<option value="unknown">Not sure</option>
+<option value="always">Yes, every time</option>
+<option value="sometimes">Sometimes only</option>
+<option value="once">Only once</option>
+</select>
+</section>
+
+<button class="primary" id="calc">Run smart analysis</button>
+<button class="secondary" id="install" style="width:100%;margin-top:10px;display:none">Install app</button>
 
 <section class="card" id="result" aria-live="polite">
-<div class="big"><span id="pct">0</span>%</div>
-<div class="meter"><i id="bar"></i></div>
+<div class="big" id="blocked">Blocked: No</div>
+<p><span class="badge" id="confidence">Confidence: Low</span></p>
+<div class="grid">
+<div class="stat"><span class="small">Block likelihood</span><b><span id="pct">0</span>%</b></div>
+<div class="stat"><span class="small">Call pattern</span><b id="callScore">0</b></div>
+<div class="stat"><span class="small">WhatsApp pattern</span><b id="waScore">0</b></div>
+<div class="stat"><span class="small">Cross-check</span><b id="crossScore">0</b></div>
+<div class="stat"><span class="small">Timeline</span><b id="timeScore">0</b></div>
+</div>
+<p></p><div class="meter"><i id="bar"></i></div>
 <p id="verdict"></p>
-<h3>அடுத்து என்ன செய்யலாம்?</h3>
+<h3>Pattern explanation</h3>
+<ul id="patterns"></ul>
+<h3>Smart summary report</h3>
+<pre id="report"></pre>
+<button class="secondary" id="copyReport" style="width:100%">Copy report</button>
+<h3>What can you do next?</h3>
 <ul>
-<li>சிறிது நேரம் காத்திருந்து, வேறு நேரத்தில் ஒரே ஒரு முறை மட்டும் சரிபார்க்கவும். Network பிரச்சினையாகவும் இருக்கலாம்.</li>
-<li>தொடர்ந்து call/message செய்வதைத் தவிர்க்கவும்; அது தொந்தரவாக மாறலாம்.</li>
-<li>முக்கியமான விஷயம் என்றால், பொதுவான நண்பர் வழியாக மரியாதையாக ஒரு முறை தொடர்பு கொள்ளலாம்.</li>
-<li>அவர் பதில் தர விரும்பவில்லை என்றால், அந்த முடிவை மதித்து விலகுவதே நல்லது.</li>
+<li>Wait a while and check only once more at a different time. It may also be a network problem.</li>
+<li>Avoid repeated calls or messages; that can become harassment.</li>
+<li>If it is important, you may respectfully contact them once through a mutual friend.</li>
+<li>If they do not wish to reply, respect that decision and step back.</li>
 </ul>
 </section>
 </main>
 <script>
-const phone=document.getElementById('phone');
+const $=id=>document.getElementById(id);
+const phone=$('phone');
 phone.value=localStorage.getItem('blockCheckerPhone')||'';
 function digits(){return phone.value.replace(/[^\d+]/g,'');}
 function updateLinks(){
-  const n=digits(), wa=n.replace(/\D/g,'');
-  document.getElementById('callBtn').href=n?'tel:'+n:'#';
-  document.getElementById('waBtn').href=wa?'https://wa.me/'+wa:'#';
+  const n=digits(),wa=n.replace(/\D/g,'');
+  $('callBtn').href=n?'tel:'+n:'#';
+  $('waBtn').href=wa?'https://wa.me/'+wa:'#';
   localStorage.setItem('blockCheckerPhone',phone.value);
 }
 phone.addEventListener('input',updateLinks);updateLinks();
-document.getElementById('calc').addEventListener('click',()=>{
-  let score=0;document.querySelectorAll('input[type=checkbox]:checked').forEach(c=>score+=Number(c.dataset.weight));
-  score=Math.min(95,score);
-  document.getElementById('pct').textContent=score;
-  document.getElementById('bar').style.width=score+'%';
-  const v=document.getElementById('verdict');
-  v.textContent=score>=60?'Block செய்திருக்க வாய்ப்பு அதிகம். ஆனால் இது உறுதியான பதில் அல்ல; network அல்லது phone அமைப்புகளும் காரணமாக இருக்கலாம்.':
-    score>=30?'Block செய்திருக்க சிறிது வாய்ப்பு உள்ளது. இன்னும் சில அறிகுறிகளை வேறு நேரத்தில் சரிபார்க்கவும்.':
-    'Block செய்திருக்க வாய்ப்பு குறைவு. Network, battery, privacy அமைப்புகள் போன்ற வேறு காரணங்களாக இருக்கலாம்.';
-  const r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+$('startDate').addEventListener('change',()=>{
+  if(!$('startDate').value)return;
+  const start=new Date($('startDate').value+'T00:00:00');
+  const days=Math.max(0,Math.round((Date.now()-start.getTime())/86400000));
+  $('days').value=days;
+});
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+$('calc').addEventListener('click',()=>{
+  const checked=[...document.querySelectorAll('input[type=checkbox]:checked')];
+  let call=0,whatsapp=0,cross=0,timeline=0;
+  const strong=[],against=[];
+  checked.forEach(c=>{
+    const w=Number(c.dataset.weight);
+    if(c.dataset.group==='call')call+=w; else whatsapp+=w;
+    if(w>0)strong.push(c.dataset.label); else against.push(c.dataset.label);
+  });
+  const crossCall=$('crossCall').value,crossWa=$('crossWa').value;
+  if(crossCall==='rings')cross+=24;
+  if(crossCall==='same')cross-=14;
+  if(crossCall==='off')cross-=18;
+  if(crossWa==='visible')cross+=20;
+  if(crossWa==='same')cross-=12;
+  if(crossWa==='none')cross-=6;
+  const days=clamp(Number($('days').value||0),0,3650);
+  if(days>=7)timeline+=10; else if(days>=3)timeline+=7; else if(days>=1)timeline+=3;
+  if($('changeType').value==='sudden')timeline+=9;
+  if($('changeType').value==='gradual')timeline+=2;
+  if($('changeType').value==='always')timeline-=8;
+  if($('consistency').value==='always')timeline+=8;
+  if($('consistency').value==='sometimes')timeline-=5;
+  if($('consistency').value==='once')timeline-=12;
+  // Agreement bonus: independent call + WhatsApp patterns pointing the same way.
+  let agreement=0;
+  if(call>=20&&whatsapp>=20)agreement=10;
+  else if(call>0&&whatsapp>0)agreement=5;
+  else if(call<0&&whatsapp<0)agreement=-8;
+  const raw=call+whatsapp+cross+timeline+agreement;
+  const score=clamp(Math.round(raw),0,95);
+  const evidence=checked.length+(crossCall!=='unknown'?1:0)+(crossWa!=='unknown'?1:0)+(days>0?1:0)+($('changeType').value!=='unknown'?1:0)+($('consistency').value!=='unknown'?1:0);
+  let confidence='Low';
+  if(evidence>=7&&(crossCall!=='unknown'||crossWa!=='unknown'))confidence='High';
+  else if(evidence>=4)confidence='Medium';
+  const blocked=score>=50;
+  $('blocked').textContent=blocked?'Blocked: Yes':'Blocked: No';
+  $('blocked').style.color=blocked?'var(--bad)':'var(--good)';
+  $('confidence').textContent='Confidence: '+confidence;
+  $('pct').textContent=score;
+  $('callScore').textContent=call;
+  $('waScore').textContent=whatsapp;
+  $('crossScore').textContent=cross;
+  $('timeScore').textContent=timeline+agreement;
+  $('bar').style.width=score+'%';
+  $('verdict').textContent=score>=70?'The combined pattern strongly suggests you may be blocked. This is still only an estimate; phone settings, privacy settings, or network problems can also cause some signs.':
+    score>=50?'The combined pattern suggests you may be blocked. This is only an estimate, not a certain answer.':
+    score>=30?'There is some chance you may be blocked, but the pattern is not strong enough yet. A cross-check with another number would help most.':
+    'The pattern does not suggest you are blocked. Network, battery, privacy settings, or the phone being off may be the reason.';
+  const patterns=[];
+  patterns.push(call>=20?'Call pattern: strong block-like behaviour on calls or SMS.':call>0?'Call pattern: some block-like call signs, but not decisive alone.':call<0?'Call pattern: normal ringing or recent contact argues against a block.':'Call pattern: no clear call evidence selected.');
+  patterns.push(whatsapp>=20?'WhatsApp pattern: several WhatsApp signs together point toward a block.':whatsapp>0?'WhatsApp pattern: some hidden signs, which can also come from privacy settings.':whatsapp<0?'WhatsApp pattern: ticks or visible profile details argue against a block.':'WhatsApp pattern: no clear WhatsApp evidence selected.');
+  patterns.push(cross>0?'Cross-check: another number/account can reach or see them, while yours cannot. This is one of the strongest signs.':cross<0?'Cross-check: the same problem happens for another number/account too, so a general phone or network issue is more likely.':'Cross-check: not checked yet. This would improve confidence the most.');
+  patterns.push(days>=3?'Timeline: signs lasting '+days+' day(s) are more meaningful than a one-time failure.':days>0?'Timeline: only '+days+' day(s), so a temporary issue is still possible.':'Timeline: duration not entered.');
+  if($('changeType').value==='sudden')patterns.push('Timeline change: a sudden stop after normal contact increases block likelihood.');
+  if($('consistency').value==='always')patterns.push('Consistency: signs happening every time increase confidence.');
+  if(against.length)patterns.push('Evidence against blocking: '+against.join('; ')+'.');
+  $('patterns').innerHTML=patterns.map(p=>'<li></li>').join('');
+  [...$('patterns').children].forEach((li,i)=>li.textContent=patterns[i]);
+  const report=[
+    'Block Checker — Smart Summary Report',
+    'Result: '+(blocked?'Blocked: Yes':'Blocked: No'),
+    'Block likelihood: '+score+'%',
+    'Confidence: '+confidence,
+    'Call pattern score: '+call,
+    'WhatsApp pattern score: '+whatsapp,
+    'Cross-check score: '+cross,
+    'Timeline and agreement score: '+(timeline+agreement),
+    'Strong signs: '+(strong.length?strong.join('; '):'None selected'),
+    'Evidence against blocking: '+(against.length?against.join('; '):'None selected'),
+    'Duration: '+(days?days+' day(s)':'Not entered'),
+    'Note: Estimate only. No app can directly read another person\'s block list.'
+  ].join('\n');
+  $('report').textContent=report;
+  const r=$('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+});
+$('copyReport').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('report').textContent);$('copyReport').textContent='Report copied';}
+  catch(e){$('copyReport').textContent='Copy failed — select the report text manually';}
 });
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install').style.display='block';});
-document.getElementById('install').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').style.display='block';});
+$('install').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js');}
 </script>
 </body>
