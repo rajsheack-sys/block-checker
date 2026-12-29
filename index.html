@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Block Checker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f7;--card:#fff;--text:#122;--muted:#5b6b6b;--accent:#0f766e;--warn:#fff7e6;--border:#d7e3e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1515;--card:#162222;--text:#eef7f6;--muted:#a9bcba;--border:#29403d;--warn:#2b2414}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:720px;margin:auto;padding:16px 14px 40px}h1{font-size:1.7rem;margin:.4rem 0}.sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.warn{background:var(--warn)}label{display:block;font-weight:650;margin:.7rem 0 .35rem}
+input[type=tel]{width:100%;font-size:1.1rem;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}.check:last-child{border:0}
+.check input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}.check span{flex:1}
+button,.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.primary{background:var(--accent);color:#fff;width:100%}.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border);flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+#result{display:none}.meter{height:16px;background:var(--border);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.big{font-size:2rem;font-weight:800}.small{font-size:.92rem;color:var(--muted)}ul{padding-left:1.2rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Block Checker</h1>
+<p class="sub">யாராவது உங்களை block செய்திருக்கிறார்களா என்பதை அறிகுறிகளை வைத்து மதிப்பிட உதவும் கருவி.</p>
+
+<section class="card warn">
+<strong>முக்கியமான உண்மை:</strong>
+<p>எந்த app-ஆலும், website-ஆலும் மற்றவரின் phone-இல் உள்ள block list-ஐ நேரடியாகப் பார்க்க முடியாது. இங்கு கிடைக்கும் முடிவு அறிகுறிகளை வைத்து செய்யும் <b>மதிப்பீடு மட்டுமே</b>; உறுதியான பதில் அல்ல.</p>
+</section>
+
+<section class="card">
+<label for="phone">தொலைபேசி எண்</label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="எ.கா. +91 98765 43210">
+<p class="small">இந்த எண் உங்கள் phone-இல் மட்டும் சேமிக்கப்படும். எங்கும் அனுப்பப்படாது.</p>
+<div class="row">
+<a id="callBtn" class="btn secondary" href="#">ஒரு முறை call செய்ய</a>
+<a id="waBtn" class="btn secondary" href="#" target="_blank" rel="noopener">WhatsApp திறக்க</a>
+</div>
+<p class="small">நீங்கள் விரும்பினால் மட்டும் ஒரு சாதாரண test call செய்யலாம். தொடர்ந்து call/message செய்யாதீர்கள்.</p>
+</section>
+
+<section class="card">
+<h2>Phone call அறிகுறிகள்</h2>
+<label class="check"><input type="checkbox" data-weight="22"><span>ஒரு ring அடித்து உடனே busy / voicemail-க்குப் போகிறது</span></label>
+<label class="check"><input type="checkbox" data-weight="16"><span>எப்போதும் unreachable / switched off என்றே வருகிறது</span></label>
+<label class="check"><input type="checkbox" data-weight="14"><span>SMS அனுப்பினால் delivery ஆவதில்லை</span></label>
+<label class="check"><input type="checkbox" data-weight="10"><span>வேறு எண்ணிலிருந்து call போகிறது, என் எண்ணிலிருந்து போவதில்லை</span></label>
+</section>
+
+<section class="card">
+<h2>WhatsApp அறிகுறிகள்</h2>
+<label class="check"><input type="checkbox" data-weight="14"><span>Profile photo தெரிவதில்லை (முன்பு தெரிந்தது)</span></label>
+<label class="check"><input type="checkbox" data-weight="20"><span>Message அனுப்பினால் ஒரே ஒரு tick மட்டும் வருகிறது</span></label>
+<label class="check"><input type="checkbox" data-weight="10"><span>Last seen / online / about தெரிவதில்லை</span></label>
+<label class="check"><input type="checkbox" data-weight="18"><span>அவரை group-இல் add செய்ய முடியவில்லை</span></label>
+</section>
+
+<button class="primary" id="calc">மதிப்பீட்டைக் கணக்கிடு</button>
+<button class="secondary" id="install" style="width:100%;margin-top:10px;display:none">App-ஐ நிறுவு</button>
+
+<section class="card" id="result" aria-live="polite">
+<div class="big"><span id="pct">0</span>%</div>
+<div class="meter"><i id="bar"></i></div>
+<p id="verdict"></p>
+<h3>அடுத்து என்ன செய்யலாம்?</h3>
+<ul>
+<li>சிறிது நேரம் காத்திருந்து, வேறு நேரத்தில் ஒரே ஒரு முறை மட்டும் சரிபார்க்கவும். Network பிரச்சினையாகவும் இருக்கலாம்.</li>
+<li>தொடர்ந்து call/message செய்வதைத் தவிர்க்கவும்; அது தொந்தரவாக மாறலாம்.</li>
+<li>முக்கியமான விஷயம் என்றால், பொதுவான நண்பர் வழியாக மரியாதையாக ஒரு முறை தொடர்பு கொள்ளலாம்.</li>
+<li>அவர் பதில் தர விரும்பவில்லை என்றால், அந்த முடிவை மதித்து விலகுவதே நல்லது.</li>
+</ul>
+</section>
+</main>
+<script>
+const phone=document.getElementById('phone');
+phone.value=localStorage.getItem('blockCheckerPhone')||'';
+function digits(){return phone.value.replace(/[^\d+]/g,'');}
+function updateLinks(){
+  const n=digits(), wa=n.replace(/\D/g,'');
+  document.getElementById('callBtn').href=n?'tel:'+n:'#';
+  document.getElementById('waBtn').href=wa?'https://wa.me/'+wa:'#';
+  localStorage.setItem('blockCheckerPhone',phone.value);
+}
+phone.addEventListener('input',updateLinks);updateLinks();
+document.getElementById('calc').addEventListener('click',()=>{
+  let score=0;document.querySelectorAll('input[type=checkbox]:checked').forEach(c=>score+=Number(c.dataset.weight));
+  score=Math.min(95,score);
+  document.getElementById('pct').textContent=score;
+  document.getElementById('bar').style.width=score+'%';
+  const v=document.getElementById('verdict');
+  v.textContent=score>=60?'Block செய்திருக்க வாய்ப்பு அதிகம். ஆனால் இது உறுதியான பதில் அல்ல; network அல்லது phone அமைப்புகளும் காரணமாக இருக்கலாம்.':
+    score>=30?'Block செய்திருக்க சிறிது வாய்ப்பு உள்ளது. இன்னும் சில அறிகுறிகளை வேறு நேரத்தில் சரிபார்க்கவும்.':
+    'Block செய்திருக்க வாய்ப்பு குறைவு. Network, battery, privacy அமைப்புகள் போன்ற வேறு காரணங்களாக இருக்கலாம்.';
+  const r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+});
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install').style.display='block';});
+document.getElementById('install').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js');}
+</script>
+</body>
+</html>
