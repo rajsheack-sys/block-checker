@@ -1,4 +1,4 @@
-# Block Checker
+# Founder
 
 Installable PWA (English UI) with smart on-device AI-style analysis to estimate, from signs, whether someone may have blocked you. No external API is used and no data is sent anywhere.
 
